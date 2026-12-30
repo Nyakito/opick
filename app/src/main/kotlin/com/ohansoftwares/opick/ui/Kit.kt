@@ -125,7 +125,7 @@ fun DotText(text: String, modifier: Modifier = Modifier, size: TextUnit = 22.sp,
 /** Doto draws "." and "°" as small crosses, which read as "+"; use Space Grotesk's round ones. */
 fun dotted(text: String): AnnotatedString = buildAnnotatedString {
     for (c in text) {
-        if (c == '.' || c == '°') withStyle(SpanStyle(fontFamily = Grotesk, fontWeight = FontWeight(if (c == '.') 700 else 400))) { append(c) } else append(c)
+        if (c == '.' || c == '°' || c == ':') withStyle(SpanStyle(fontFamily = Grotesk, fontWeight = FontWeight(if (c == '°') 400 else 700))) { append(c) } else append(c)
     }
 }
 
