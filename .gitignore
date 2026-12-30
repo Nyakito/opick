@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+signing/
+*.jks
+*.keystore
+.idea/
+*.iml
+.kotlin/
+CLAUDE.md
+.claude/
+.directory
