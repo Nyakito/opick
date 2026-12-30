@@ -1,0 +1,5 @@
+# Baseline profile: Android compiles these ahead of time when the app is
+# installed, so the first open doesn't wait for the JIT. The app is small, so
+# it lists all of it (the UI kit and core included) instead of only the startup path.
+HSPLcom/ohansoftwares/opick/**;->**(**)**
+Lcom/ohansoftwares/opick/**;
