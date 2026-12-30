@@ -3,6 +3,10 @@
 **Your phone's file picker, in black and white.** When an app asks you to open, attach, import or save a file, Opick answers: recent files first, your folders one tap away, and only the files that app can use. Open it on its own to browse your phone. No internet.
 
 <p align="center">
+  <a href="https://github.com/Nyakito/opick/releases/latest/download/Opick.apk"><b>Download Opick (APK)</b></a> · <a href="https://github.com/Nyakito/opick/releases/latest">What's new</a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/recent.png" width="30%" alt="Recent files from across the phone" />
   <img src="docs/screenshots/pick.png" width="30%" alt="Picking a contacts file for OhanContacts: other files are dimmed" />
   <img src="docs/screenshots/photos.png" width="30%" alt="Picking several photos from a grid" />
@@ -71,7 +75,7 @@ Opick has no internet permission. To show every file, not only photos and music,
 
 You need an Android phone running **Android 10 or newer**.
 
-1. Download `Opick-<version>.apk` from the [latest release](https://github.com/Nyakito/opick/releases/latest) on your phone.
+1. On your phone, tap **[Download Opick.apk](https://github.com/Nyakito/opick/releases/latest/download/Opick.apk)**. It's always the newest version.
 2. Open it, allow installs from your browser or file manager when Android asks, and tap **Install**.
 3. Open Opick and tap **Allow access to files**, then turn on **Allow access to manage all files**.
 4. The first time an app asks for a file, Android may ask which app to use. Choose **Opick**, then **Always**.
