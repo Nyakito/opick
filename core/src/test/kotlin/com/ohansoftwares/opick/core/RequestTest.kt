@@ -23,6 +23,13 @@ class RequestTest {
     }
 
     @Test
+    fun onlyAnOpenedDocumentMayBeChanged() {
+        assertTrue(Request.of(Request.OPEN_DOCUMENT, "*/*", null, multiple = false, title = null).write)
+        assertFalse(Request.of(Request.GET_CONTENT, "*/*", null, multiple = false, title = null).write)
+        assertFalse(Request.of(Request.OPEN_DOCUMENT_TREE, null, null, multiple = false, title = null).write)
+    }
+
+    @Test
     fun octetStreamNextToRealTypesMeansUnknownFiles() {
         val contacts = listOf("text/x-vcard", "text/vcard", "text/plain", "application/octet-stream")
         assertTrue(Types.matches("text/x-vcard", contacts))

@@ -37,7 +37,7 @@ class Storage(private val context: Context, val demo: Boolean) {
         Place("Camera", "$root/${Environment.DIRECTORY_DCIM}/Camera".takeIf { File(it).isDirectory } ?: "$root/${Environment.DIRECTORY_DCIM}"),
         Place("Music", "$root/${Environment.DIRECTORY_MUSIC}"),
         Place("Movies", "$root/${Environment.DIRECTORY_MOVIES}"),
-        Place("Recordings", "$root/${Environment.DIRECTORY_RECORDINGS}"),
+        Place("Recordings", "$root/Recordings"),
         Place("Phone", root),
     ).filter { it.path == null || File(it.path).isDirectory }
 

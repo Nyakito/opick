@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- All files access: Opick shows your folders to the apps that ask for a file. No internet. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
-    <application android:label="Opick" android:icon="@mipmap/icon" android:theme="@style/Theme.Ohan" android:allowBackup="false">
+    <!-- Android 10 has no All files access: there Opick uses the older storage permission. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <application android:requestLegacyExternalStorage="true" android:label="Opick" android:icon="@mipmap/icon" android:theme="@style/Theme.Ohan" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

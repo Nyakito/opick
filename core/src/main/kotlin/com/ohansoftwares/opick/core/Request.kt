@@ -3,8 +3,12 @@ package com.ohansoftwares.opick.core
 /** Why Opick was opened: to pick files for an app, to save one for it, to give it a folder, or just to look around. */
 enum class Mode { OPEN, SAVE, FOLDER, BROWSE }
 
-/** What the asking app wants, read from its intent. */
-data class Request(val mode: Mode, val mimes: List<String>, val multiple: Boolean, val name: String?) {
+/**
+ * What the asking app wants, read from its intent. [write]: it opened a document
+ * (`OPEN_DOCUMENT`), so it may change or delete what's picked, as with Android's own picker.
+ * `GET_CONTENT` asks for a copy to read, so it only reads.
+ */
+data class Request(val mode: Mode, val mimes: List<String>, val multiple: Boolean, val name: String?, val write: Boolean = false) {
     fun accepts(mime: String) = when (mode) {
         Mode.OPEN -> Types.matches(mime, mimes)
         // Only folders are given, so files are there to see but not to pick.
@@ -45,7 +49,7 @@ data class Request(val mode: Mode, val mimes: List<String>, val multiple: Boolea
                 extra.isNotEmpty() && mode == Mode.OPEN -> extra
                 else -> fromType
             }.map { it.lowercase() }.distinct()
-            return Request(mode, mimes, multiple && mode == Mode.OPEN, title?.takeIf { mode == Mode.SAVE })
+            return Request(mode, mimes, multiple && mode == Mode.OPEN, title?.takeIf { mode == Mode.SAVE }, write = action == OPEN_DOCUMENT)
         }
     }
 }

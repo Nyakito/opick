@@ -56,6 +56,7 @@ Each phase ships as its own release, and each item is ticked off as it lands.
 ### Phase 2: look after files
 
 - [x] Give apps a whole folder (`OPEN_DOCUMENT_TREE`).
+- [x] An app that opens a file (`OPEN_DOCUMENT`) may change or delete it too, as with Android's own picker, so it can tidy up an import after reading it.
 - [ ] New folder, rename, copy, move and delete.
 - [ ] Select many at once, with a drag.
 - [ ] Pin the folders you use most.
