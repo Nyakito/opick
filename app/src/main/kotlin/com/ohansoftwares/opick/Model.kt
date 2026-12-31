@@ -32,6 +32,7 @@ sealed interface Where {
 interface Outside {
     fun pick(files: List<Entry>)
     fun saved(file: File)
+    fun folder(dir: File)
     fun open(e: Entry)
     fun share(e: Entry)
     fun cancel()
@@ -57,8 +58,8 @@ class Picker(
     var hidden by mutableStateOf(prefs.getBoolean("hidden", false))
         private set
 
-    /** Places you can jump to; saving into "Recent" makes no sense, so it is left out then. */
-    val places = storage.places.filter { !(request.mode == Mode.SAVE && it.recent) }
+    /** Places you can jump to; saving into "Recent", or giving it as a folder, makes no sense, so it is left out then. */
+    val places = storage.places.filter { !((request.mode == Mode.SAVE || request.mode == Mode.FOLDER) && it.recent) }
 
     var stack by mutableStateOf(listOf(first(start)))
         private set
@@ -88,7 +89,7 @@ class Picker(
 
     private fun first(start: String?): Where {
         if (start != null && File(start).isDirectory && storage.inside(start)) return Where.Folder(start)
-        if (request.mode == Mode.SAVE) {
+        if (request.mode == Mode.SAVE || request.mode == Mode.FOLDER) {
             val last = callerKey?.let { prefs.getString("last:$it", null) }
             if (last != null && File(last).isDirectory) return Where.Folder(last)
             return Where.Folder(places.firstOrNull { it.name == "Downloads" }?.path ?: storage.root)
@@ -165,6 +166,7 @@ class Picker(
                 else -> outside.pick(listOf(e))
             }
             Mode.SAVE -> name = e.name
+            Mode.FOLDER -> note = "${caller ?: "This app"} asked for a folder. Go into one and tap Use this folder"
             Mode.BROWSE -> outside.open(e)
         }
     }
@@ -194,6 +196,14 @@ class Picker(
         if (!ok) { note = "Couldn't save in this folder"; return }
         callerKey?.let { prefs.edit().putString("last:$it", dir).apply() }
         outside.saved(f)
+    }
+
+    /** Gives the folder on screen to the asking app. Never the whole phone: a folder inside it. */
+    fun useFolder() {
+        val dir = (where as? Where.Folder)?.path ?: return
+        if (dir == storage.root) { note = "Pick a folder inside, not the whole phone"; return }
+        callerKey?.let { prefs.edit().putString("last:$it", dir).apply() }
+        outside.folder(File(dir))
     }
 
     fun openSearch() { searching = true; query = ""; results = null }

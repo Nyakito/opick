@@ -44,6 +44,16 @@ class RequestTest {
     }
 
     @Test
+    fun askingForAFolderShowsFilesButGivesOnlyFolders() {
+        val f = Request.of(Request.OPEN_DOCUMENT_TREE, null, null, true, "x")
+        assertEquals(Mode.FOLDER, f.mode)
+        assertTrue(f.accepts(Types.FOLDER))
+        assertFalse(f.accepts("image/png"))
+        assertFalse(f.multiple)
+        assertNull(f.name)
+    }
+
+    @Test
     fun launchedFromTheHomeScreenIsBrowsing() {
         val b = Request.of("android.intent.action.MAIN", null, null, false, "x")
         assertEquals(Mode.BROWSE, b.mode)

@@ -81,6 +81,19 @@ class MainActivity : ComponentActivity(), Outside {
         finish()
     }
 
+    /**
+     * A whole folder for the asking app, kept after a restart. The link reaches the folder and
+     * everything in it, and nowhere above it.
+     */
+    override fun folder(dir: File) {
+        val data = Intent().setData(FilesProvider.tree(dir.path)).addFlags(
+            Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION,
+        )
+        setResult(RESULT_OK, data)
+        finish()
+    }
+
     override fun saved(file: File) {
         val data = Intent().setData(FilesProvider.uri(file.path)).addFlags(
             Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION,

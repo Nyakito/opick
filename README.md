@@ -25,12 +25,14 @@ Many phones ship a file picker that only shows photos, or none at all, so "Impor
 
 - **Picks files for other apps.** "Attach", "Import", "Open file" and "Choose" in any app open Opick, and the file you tap goes back to that app. Opick shows only the kinds of file the app asked for, and lets you pick several when the app allows it.
 - **Saves files for other apps.** "Export" and "Save as" open Opick to choose a folder and a name.
+- **Gives apps a whole folder.** When an app asks for a folder to keep its files in (OhanPass's sync, for one), Opick lets you choose it. The app reaches that folder and what's in it, never anything above it, and keeps it after a restart.
 - **Browses your phone.** Recent files, Downloads, Documents, Pictures, Music, Movies and Recordings, or every folder from the top.
 
 ## How to use it
 
 - **In another app**, tap Attach, Import, Open or Choose. Opick opens and says who's asking and for what ("Pick a file for OhanContacts · Contacts"). Files that app can't use are dimmed. Tap a file to send it back. If the app takes several, tap each one, then **Use**.
 - **To save**, tap Export or Save as in an app. Opick opens in the folder you last saved into for that app, with the name the app suggested. Edit the name, move to another folder if you like, and tap **Save here**. If a file of that name is already there, you choose **Keep both** or **Replace**.
+- **When an app asks for a folder**, go into the one you want and tap **Use this folder**. Files show but can't be picked, and the whole phone can't be given.
 - **Places** along the top jump to Recent, Downloads, Documents, Pictures, Camera, Music, Movies, Recordings or the whole phone. The path under them goes back up in one tap.
 - **The search button** finds files by name in the folder you're in and everything below it. Every word you type must be in the name, so "trip pdf" finds "Trip to Mombasa.pdf". Accents and case don't matter.
 - **The slider button** sorts by name ("Photo 2" before "Photo 10"), newest or largest. It also switches between list and grid and shows hidden files. Picking photos opens in a grid.
@@ -53,7 +55,7 @@ Each phase ships as its own release, and each item is ticked off as it lands.
 
 ### Phase 2: look after files
 
-- [ ] Give apps a whole folder (`OPEN_DOCUMENT_TREE`).
+- [x] Give apps a whole folder (`OPEN_DOCUMENT_TREE`).
 - [ ] New folder, rename, copy, move and delete.
 - [ ] Select many at once, with a drag.
 - [ ] Pin the folders you use most.

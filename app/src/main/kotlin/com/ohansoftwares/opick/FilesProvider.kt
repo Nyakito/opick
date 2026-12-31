@@ -31,9 +31,16 @@ class FilesProvider : DocumentsProvider() {
 
         fun uri(path: String): Uri = DocumentsContract.buildDocumentUri(AUTHORITY, path)
 
-        /** The path inside one of Opick's own links, or null for anyone else's. */
+        /** A whole folder, for an app that asked for one: it reaches what's inside and nothing else. */
+        fun tree(path: String): Uri = DocumentsContract.buildTreeDocumentUri(AUTHORITY, path)
+
+        /** The path inside one of Opick's own links (a file's or a folder's), or null for anyone else's. */
         fun path(uri: Uri?): String? = runCatching {
-            if (uri?.authority != AUTHORITY) null else DocumentsContract.getDocumentId(uri)
+            when {
+                uri?.authority != AUTHORITY -> null
+                DocumentsContract.isDocumentUri(null, uri) -> DocumentsContract.getDocumentId(uri)
+                else -> DocumentsContract.getTreeDocumentId(uri)
+            }
         }.getOrNull()
 
         private val rootColumns = arrayOf(

@@ -112,6 +112,7 @@ private fun Asking(m: Picker) {
     val line = when (r.mode) {
         Mode.OPEN -> (if (r.multiple) "Pick files$who" else "Pick a file$who") + (Types.words(r.mimes)?.let { " · $it" } ?: "")
         Mode.SAVE -> "Save a file$who"
+        Mode.FOLDER -> "Choose a folder$who"
         Mode.BROWSE -> return
     }
     Caption(line, Modifier.padding(start = 22.dp, top = 14.dp))
@@ -288,6 +289,17 @@ private fun Bottom(m: Picker) {
                 Say("Into ${m.title}", Modifier.weight(1f).padding(start = 8.dp), size = 14.sp, color = Grey, lines = 1)
                 Pill("Save here") { m.save() }
             }
+        }
+        r.mode == Mode.FOLDER -> Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(10.dp).card(30.dp).padding(start = 22.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Say(m.title, size = 16.sp, weight = 500, lines = 1)
+                Say("${m.caller ?: "The app"} can see and change what's in it", size = 13.sp, color = Grey, lines = 2)
+            }
+            Spacer(Modifier.width(8.dp))
+            Pill("Use this folder") { m.useFolder() }
         }
         else -> Spacer(Modifier.navigationBarsPadding())
     }
